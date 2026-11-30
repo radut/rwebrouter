@@ -1,137 +1,131 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="canonical" href="https://radut.github.io/rwebrouter/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>rWebRouter · every link opens in the right browser</title>
-<link rel="canonical" href="https://radut.github.io/rwebrouter/">
-<meta name="description" content="rWebRouter sends every link to the browser, or browser profile, it belongs in. Ordered rules, one config file for iPhone, Mac and Linux. No accounts, no servers.">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0a0f0e">
+<title>rWebRouter · Every link opens in the right browser</title>
+<meta name="description" content="rWebRouter sends every link to the browser, or browser profile, it belongs in. Ordered rules, one config file for Mac, iPhone, iPad and Linux. No accounts, no servers.">
 <meta property="og:title" content="rWebRouter">
-<meta property="og:description" content="Every link opens in the right browser and profile, on iPhone, Mac and Linux.">
+<meta property="og:description" content="Every link opens in the right browser and profile, on Mac, iPhone, iPad and Linux.">
 <meta property="og:image" content="https://radut.github.io/rwebrouter/media/mac/rules.webp">
-<link rel="icon" href="favicon.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=4">
-<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="media/icon.png">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
-<header class="top">
+<nav class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="media/icon.png" alt="" width="28" height="28">rWebRouter</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#how">How it works</a>
-      <a href="#ask">Ask every time</a>
-      <a href="#platforms">Platforms</a>
-      <a href="#howto">How to</a>
+    <a class="brand" href="#"><img src="media/icon.png" alt="">rWebRouter</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
       <a href="#keyboard">Keyboard</a>
       <a href="#faq">FAQ</a>
-    </nav>
-    <button class="theme" type="button" aria-label="Switch light or dark theme">☀</button>
-    <a class="btn small primary" href="#download">Download</a>
-  </div>
-</header>
-
-<main>
-<section class="hero">
-  <div class="wrap">
-    <span class="eyebrow"><b>●</b> Version 1.0.1 · Ask every time · Mac and Linux now · iPhone coming soon</span>
-    <h1>Every link opens in <span>the right browser.</span></h1>
-    <p class="lede">rWebRouter is the default browser that is not a browser: ordered rules send each link to the
-      browser, or the Chrome or Firefox profile, it belongs in. One config file for iPhone, Mac and Linux.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rWebRouter-1.0.1-mac.dmg">Download for Mac</a>
-      <a class="btn primary" href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rwebrouter_1.0.1_amd64.deb">Download for Linux (.deb)</a>
-      <button class="btn" type="button" disabled aria-disabled="true">iPhone · Coming soon</button>
     </div>
-    <p class="platforms">macOS 15+ · Ubuntu 24.04 / Debian 13 (amd64) · other Linux (AppImage) · iOS &amp; iPadOS 18+ · <a href="https://github.com/radut/rwebrouter/releases">All releases</a></p>
+    <a class="btn primary small" href="#download">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download
+    </a>
+  </div>
+</nav>
 
-    <div class="stage">
-      <div class="stage-media">
-        <figure id="v-rules" role="tabpanel" aria-labelledby="t-rules">
-          <div class="window"><img src="media/mac/rules.webp" width="1200" height="784" alt="Mac Settings, Rules tab: four ordered rules sending work sites to Chrome – Work and everything else to Firefox – Personal"></div>
-          <figcaption>Rules are checked top to bottom; the first one that matches picks the browser.</figcaption>
-        </figure>
-        <figure id="v-editor" role="tabpanel" aria-labelledby="t-editor" hidden>
-          <div class="window narrow"><img src="media/mac/rule-editor.webp" width="1040" height="960" alt="The rule editor: name, Applies to or Does not apply to, entries, and the browser to open"></div>
-          <figcaption>A rule: <em>Applies to</em> or <em>Does not apply to</em>, any number of entries, one browser.</figcaption>
-        </figure>
-        <figure id="v-profiles" role="tabpanel" aria-labelledby="t-profiles" hidden>
-          <div class="window narrow"><img src="media/mac/discover.webp" width="1040" height="960" alt="Discovered on this Mac: Chrome and Firefox with their Personal and Work profiles, each added with one click"></div>
-          <figcaption>Installed browsers and their Chrome and Firefox profiles, one click each.</figcaption>
-        </figure>
-        <figure id="v-menu" role="tabpanel" aria-labelledby="t-menu" hidden>
-          <div class="window menu"><img src="media/mac/menu.webp" width="630" height="448" alt="The menu-bar menu: recent links and where they went, Settings, Quit"></div>
-          <figcaption>On the Mac it lives in the menu bar: recent links and where each one went.</figcaption>
-        </figure>
-        <figure id="v-iphone" role="tabpanel" aria-labelledby="t-iphone" hidden>
-          <div class="phone"><video data-autoplay muted loop playsinline preload="none" poster="media/ios/ios-rule-editor.v2.webp" width="600" height="1304" aria-label="iPhone: Settings, plus, a rule for *.work.example that opens in Chrome; Try it shows Applies; Save"><source src="media/ios/ios-rule.v2.mp4" type="video/mp4"></video></div>
-          <figcaption>iPhone: a rule in a few taps, with a live test. Coming soon.</figcaption>
-        </figure>
-        <figure id="v-linux" role="tabpanel" aria-labelledby="t-linux" hidden>
-          <div class="window">
-            <video data-autoplay muted loop playsinline preload="none" poster="media/linux/tour-poster.jpg" width="770" height="670"
-                   aria-label="rWebRouter Settings on Linux: the Rules and Browsers tabs, then testing two links">
-              <source src="media/linux/tour.webm" type="video/webm">
-              <source src="media/linux/tour.mp4" type="video/mp4">
-            </video>
-          </div>
-          <figcaption>Linux: the same rules in a GTK app, and a Test tab that shows the exact command.</figcaption>
-        </figure>
-      </div>
-      <div class="feature-tabs" role="tablist" aria-label="Product tour">
+<header class="hero">
+  <div class="wrap">
+    <a class="pill" href="#install"><b>Version 1.0.1</b>Now on the App Store for iPhone and iPad →</a>
+    <h1>Every link opens in the right browser.</h1>
+    <p class="lede">Ordered rules send each link you click to the browser, or the Chrome or Firefox profile, it belongs in. One config file for Mac, iPhone, iPad and Linux; no account, no server.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rWebRouter-1.0.1-mac.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.4Z"/></svg>Download for Mac</a>
+      <a class="btn" href="https://apps.apple.com/app/rwebrouter/id6822012788"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>iPhone &amp; iPad (App Store)</a>
+      <a class="btn" href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rwebrouter_1.0.1_amd64.deb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Linux .deb</a>
+      <a class="btn" href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rWebRouter-1.0.1-x86_64.AppImage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>AppImage</a>
+    </div>
+    <p class="fine">macOS 15, iOS and iPadOS 18, Ubuntu 24.04 (or Debian 13; other x86_64 distributions with the AppImage) or newer</p>
+
+    <div class="showcase">
+      <div class="tabs" role="tablist" aria-label="Product tour">
         <button role="tab" id="t-rules" aria-controls="v-rules" aria-selected="true">Rules</button>
         <button role="tab" id="t-editor" aria-controls="v-editor" aria-selected="false" tabindex="-1">Rule editor</button>
         <button role="tab" id="t-profiles" aria-controls="v-profiles" aria-selected="false" tabindex="-1">Profiles</button>
-        <button role="tab" id="t-menu" aria-controls="v-menu" aria-selected="false" tabindex="-1">Menu bar</button>
         <button role="tab" id="t-iphone" aria-controls="v-iphone" aria-selected="false" tabindex="-1">iPhone</button>
         <button role="tab" id="t-linux" aria-controls="v-linux" aria-selected="false" tabindex="-1">Linux</button>
       </div>
+      <div class="panel" id="v-rules" role="tabpanel" aria-labelledby="t-rules">
+        <div class="stage">
+          <div class="media"><div class="window"><img src="media/mac/rules.webp" width="1200" height="784" alt="Mac Settings, Rules tab: four ordered rules sending work sites to Chrome – Work and everything else to Firefox – Personal"></div></div>
+          <div class="copy"><h3>Rules, top to bottom.</h3><p>The first rule that matches picks the browser. On the Mac rWebRouter lives in the menu bar, with the recent links and where each one went.</p></div>
+        </div>
+      </div>
+      <div class="panel" id="v-editor" role="tabpanel" aria-labelledby="t-editor" hidden>
+        <div class="stage">
+          <div class="media"><div class="window narrow"><img src="media/mac/rule-editor.webp" width="1040" height="960" loading="lazy" alt="The rule editor: name, Applies to or Does not apply to, entries, and the browser to open"></div></div>
+          <div class="copy"><h3>One rule, any number of entries.</h3><p><em>Applies to</em> or <em>Does not apply to</em>; domains, hosts, wildcards, text or a regex; one browser.</p></div>
+        </div>
+      </div>
+      <div class="panel" id="v-profiles" role="tabpanel" aria-labelledby="t-profiles" hidden>
+        <div class="stage">
+          <div class="media"><div class="window narrow"><img src="media/mac/discover.webp" width="1040" height="960" loading="lazy" alt="Discovered on this Mac: Chrome and Firefox with their Personal and Work profiles, each added with one click"></div></div>
+          <div class="copy"><h3>The right profile, too.</h3><p>Installed browsers and their Chrome and Firefox profiles are found for you: one click adds “Chrome – Work”.</p></div>
+        </div>
+      </div>
+      <div class="panel" id="v-iphone" role="tabpanel" aria-labelledby="t-iphone" hidden>
+        <div class="stage">
+          <div class="media"><div class="phone"><video data-autoplay muted loop playsinline preload="none" poster="media/ios/ios-rule-editor.v2.webp" width="600" height="1304" aria-label="iPhone: Settings, plus, a rule for *.work.example that opens in Chrome; Try it shows Applies; Save"><source src="media/ios/ios-rule.v2.mp4" type="video/mp4"></video></div></div>
+          <div class="copy"><h3>In your pocket.</h3><p>On iPhone and iPad rWebRouter is a small browser that routes: a rule in a few taps, with a live test.</p></div>
+        </div>
+      </div>
+      <div class="panel" id="v-linux" role="tabpanel" aria-labelledby="t-linux" hidden>
+        <div class="stage">
+          <div class="media"><div class="window"><video data-autoplay muted loop playsinline preload="none" poster="media/linux/tour-poster.jpg" width="770" height="670" aria-label="rWebRouter Settings on Linux: the Rules and Browsers tabs, then testing two links"><source src="media/linux/tour.webm" type="video/webm"><source src="media/linux/tour.mp4" type="video/mp4"></video></div></div>
+          <div class="copy"><h3>And on Linux.</h3><p>The same rules in a GTK app, and a Test tab that shows the exact command a link would run.</p></div>
+        </div>
+      </div>
     </div>
   </div>
-</section>
+</header>
 
-<section id="how" class="alt">
+<section id="features">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">How it works</p>
+    <div class="center">
+      <div class="eyebrow">How it works</div>
       <h2>Your rules, checked in order.</h2>
-      <p>Make rWebRouter the default browser once. From then on every link you click, in mail, chat or a terminal,
-        goes through your rules, and the first rule that matches picks the browser.</p>
+      <p class="sub">Make rWebRouter the default browser once. From then on every link you click, in mail, chat or a terminal, goes through your rules, and the first rule that matches picks the browser.</p>
     </div>
-    <div class="grid">
-      <div class="card"><span class="num">1</span><h3>A link arrives</h3><p>You click a link anywhere. The system hands it to rWebRouter, the default browser.</p></div>
-      <div class="card"><span class="num">2</span><h3>Rules decide</h3><p>Rules are checked top to bottom. Disabled rules, and rules whose browser is missing here, are skipped.</p></div>
-      <div class="card"><span class="num">3</span><h3>The browser opens it</h3><p>The link opens in the chosen browser, in the right Chrome, Edge, Brave or Firefox profile.</p></div>
-      <div class="card"><span class="num">4</span><h3>No match, no surprise</h3><p>Links that match no rule go to the browser you pick for that. On iPhone they can open right in the app.</p></div>
+    <div class="grid4">
+      <div class="card"><div class="icon">1</div><h3>A link arrives</h3><p>You click a link anywhere. The system hands it to rWebRouter, the default browser.</p></div>
+      <div class="card"><div class="icon">2</div><h3>Rules decide</h3><p>Rules are checked top to bottom. Disabled rules, and rules whose browser is missing here, are skipped.</p></div>
+      <div class="card"><div class="icon">3</div><h3>The browser opens it</h3><p>The link opens in the chosen browser, in the right Chrome, Edge, Brave or Firefox profile.</p></div>
+      <div class="card"><div class="icon">4</div><h3>No match, no surprise</h3><p>Links that match no rule go to the browser you pick for that. On iPhone they can open right in the app.</p></div>
     </div>
 
     <div class="flow">
       <div>
         <h3>Example: work in Chrome, the rest in Firefox</h3>
         <ol class="rules">
-          <li><span class="n">1</span><span class="what"><b>Work sites</b><span><span class="pill">Applies to</span>*.work.example, tickets.example.com</span></span><span class="to">→ Chrome – Work</span></li>
-          <li><span class="n">2</span><span class="what"><b>Video calls</b><span><span class="pill">Applies to</span>meet*.example.org</span></span><span class="to">→ Chrome</span></li>
-          <li><span class="n">3</span><span class="what"><b>Everything else</b><span><span class="pill not">Does not apply to</span>*.work.example</span></span><span class="to">→ Firefox – Personal</span></li>
+          <li><span class="n">1</span><span class="what"><b>Work sites</b><span><span class="applies">Applies to</span>*.work.example, tickets.example.com</span></span><span class="to">→ Chrome – Work</span></li>
+          <li><span class="n">2</span><span class="what"><b>Video calls</b><span><span class="applies">Applies to</span>meet*.example.org</span></span><span class="to">→ Chrome</span></li>
+          <li><span class="n">3</span><span class="what"><b>Everything else</b><span><span class="applies not">Does not apply to</span>*.work.example</span></span><span class="to">→ Firefox – Personal</span></li>
           <li class="fallback"><span class="n">·</span><span class="what"><b>Links that match no rule</b><span>the fallback browser</span></span><span class="to">→ Firefox</span></li>
         </ol>
-        <p class="note" style="color:var(--muted);font-size:15px">A rule <em>applies to</em> the links its entries match, or,
+        <p class="note">A rule <em>applies to</em> the links its entries match, or,
           set to <em>does not apply to</em>, to every link except those. Any one entry matching counts.</p>
       </div>
       <div class="table-scroll">
         <h3>What an entry can match</h3>
-        <table class="kinds">
+        <table class="list">
           <thead><tr><th>Kind</th><th>Example</th><th>Matches</th></tr></thead>
           <tbody>
-            <tr><td>Domain and subdomains</td><td>*.work.example</td><td>work.example and every subdomain</td></tr>
-            <tr><td>Host is</td><td>tickets.example.com</td><td>exactly that host</td></tr>
-            <tr><td>Host wildcard</td><td>meet*.example.org</td><td>hosts matching <code>*</code> and <code>?</code></td></tr>
-            <tr><td>URL contains</td><td>example.com/docs/team</td><td>any link containing the text</td></tr>
-            <tr><td>URL regex</td><td>^https://[a-z]+\.example\.net/</td><td>a regular expression on the full link</td></tr>
+            <tr><td>Domain and subdomains</td><td class="mono">*.work.example</td><td>work.example and every subdomain</td></tr>
+            <tr><td>Host is</td><td class="mono">tickets.example.com</td><td>exactly that host</td></tr>
+            <tr><td>Host wildcard</td><td class="mono">meet*.example.org</td><td>hosts matching <code>*</code> and <code>?</code></td></tr>
+            <tr><td>URL contains</td><td class="mono">example.com/docs/team</td><td>any link containing the text</td></tr>
+            <tr><td>URL regex</td><td class="mono">^https://[a-z]+\.example\.net/</td><td>a regular expression on the full link</td></tr>
           </tbody>
         </table>
-        <p style="color:var(--muted);font-size:14px">All case-insensitive. Only web links (http, https) are routed.</p>
+        <p class="fine">All case-insensitive. Only web links (http, https) are routed.</p>
       </div>
     </div>
   </div>
@@ -139,15 +133,13 @@
 
 <section id="ask">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Pick per link</p>
+    <div class="center">
+      <div class="eyebrow">Pick per link</div>
       <h2>Ask every time.</h2>
-      <p>Some links have no single right browser. Set a rule, or the links that match no rule, to <b>Ask every
-        time</b> and a small popup lists every browser, or only the browsers and profiles you picked, each under a name
-        of your own and in your order.</p>
+      <p class="sub">Some links have no single right browser. Set a rule, or the links that match no rule, to <b>Ask every time</b> and a small popup lists every browser, or only the browsers and profiles you picked, each under a name of your own and in your order.</p>
     </div>
-    <div class="platform phone-left">
-      <div>
+    <div class="platform phone-left" style="margin-top:44px">
+      <div class="center">
         <div class="tabs small" id="ask-tabs" role="tablist" aria-label="Ask every time on each platform"><button role="tab" id="ta-iphone" aria-controls="pa-iphone" aria-selected="true">iPhone</button><button role="tab" id="ta-mac" aria-controls="pa-mac" aria-selected="false" tabindex="-1">Mac</button><button role="tab" id="ta-linux" aria-controls="pa-linux" aria-selected="false" tabindex="-1">Linux</button></div>
         <div id="pa-iphone" role="tabpanel" aria-labelledby="ta-iphone"><div class="phone"><video data-autoplay muted loop playsinline preload="none" poster="media/ios/ios-ask.v3.webp" width="600" height="1304" aria-label="iPhone: a wiki.work.example link shows Open link with Chrome – Work, Firefox, Edge – Personal and Open here; Chrome – Work is picked; then the rule Work set to Ask every time in Settings"><source src="media/ios/ios-ask.v3.mp4" type="video/mp4"></video></div></div>
         <div id="pa-mac" role="tabpanel" aria-labelledby="ta-mac" hidden><div class="window narrow"><img src="media/mac/chooser.v3.webp" width="680" height="466" loading="lazy" alt="Mac: the Ask every time popup for a wiki.work.example link: 1 Chrome – Work, 2 Chrome – Personal, 3 Firefox – Private, 4 Safari, with keys 1–9, arrows, Return, Esc and ⌘C"></div></div>
@@ -163,7 +155,7 @@
           <li>Click a link: the popup opens (on the Mac at the pointer). Press a number, or click.</li>
         </ol>
         <div class="table-scroll">
-          <table class="keys">
+          <table class="list">
             <thead><tr><th>Keys in the popup</th><th>Does</th></tr></thead>
             <tbody>
               <tr><td><kbd>1</kbd> … <kbd>9</kbd></td><td>Open in that line's browser</td></tr>
@@ -180,12 +172,12 @@
 
 <section id="platforms">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Platforms</p>
+    <div class="center">
+      <div class="eyebrow">Platforms</div>
       <h2>One config, three platforms.</h2>
-      <p>The iPhone, Mac and Linux apps read the same JSON file. Export it on one, import it on the others: a
-        “Chrome – Work” rule opens the work profile on the Mac and on Linux, and Chrome on the phone.</p>
+      <p class="sub">The Mac, iPhone and iPad, and Linux apps read the same JSON file. Export it on one, import it on the others: a “Chrome – Work” rule opens the work profile on the Mac and on Linux, and Chrome on the phone.</p>
     </div>
+    <div style="margin-top:44px">
     <div class="tabs" id="platform-tabs" role="tablist" aria-label="Platform">
       <button role="tab" id="tab-mac" aria-controls="p-mac" aria-selected="true">Mac</button>
       <button role="tab" id="tab-linux" aria-controls="p-linux" aria-selected="false" tabindex="-1">Linux</button>
@@ -195,7 +187,7 @@
     <div id="p-mac" role="tabpanel" aria-labelledby="tab-mac" class="platform">
       <div>
         <h3>A menu-bar router for macOS 15+</h3>
-        <p style="color:var(--muted)">No window of its own: it sits in the menu bar and passes links on. Hold
+        <p>No window of its own: it sits in the menu bar and passes links on. Hold
           <kbd><span class="mod">⌥</span>Option</kbd> while clicking a link to pick the browser yourself.</p>
         <ol>
           <li>Open the disk image and drag <b>rWebRouter</b> to Applications, then start it. The app is signed with
@@ -215,7 +207,7 @@
     <div id="p-linux" role="tabpanel" aria-labelledby="tab-linux" class="platform" hidden>
       <div>
         <h3>A desktop-entry router for Linux</h3>
-        <p style="color:var(--muted)"><code>rwebrouter</code> is registered as the default browser and starts the
+        <p><code>rwebrouter</code> is registered as the default browser and starts the
           browser the rules choose, with <code>--profile-directory</code> for Chromium browsers and <code>-P</code> for
           Firefox. <b>rWebRouter Settings</b> (GTK 4) edits the rules.</p>
         <ol>
@@ -233,7 +225,7 @@
     </div>
 
     <div id="p-iphone" role="tabpanel" aria-labelledby="tab-iphone" class="platform phone-left" hidden>
-      <div class="iphone-demos">
+      <div class="center">
         <div class="tabs small" role="tablist" aria-label="iPhone demos"><button role="tab" id="ti-rule" aria-controls="pi-rule" aria-selected="true">Add a rule</button><button role="tab" id="ti-unmatched" aria-controls="pi-unmatched" aria-selected="false" tabindex="-1">No match</button><button role="tab" id="ti-discover" aria-controls="pi-discover" aria-selected="false" tabindex="-1">Browsers</button><button role="tab" id="ti-open-in" aria-controls="pi-open-in" aria-selected="false" tabindex="-1">Open in</button><button role="tab" id="ti-share" aria-controls="pi-share" aria-selected="false" tabindex="-1">Share</button><button role="tab" id="ti-browse" aria-controls="pi-browse" aria-selected="false" tabindex="-1">Browse</button></div>
           <div id="pi-rule" role="tabpanel" aria-labelledby="ti-rule"><div class="phone"><video data-autoplay muted loop playsinline preload="none" poster="media/ios/ios-rule-editor.v2.webp" width="600" height="1304" aria-label="iPhone: Settings, plus, rule Work for *.work.example, Browser Chrome, Try it shows Applies, Save"><source src="media/ios/ios-rule.v2.mp4" type="video/mp4"></video></div></div>
           <div id="pi-unmatched" role="tabpanel" aria-labelledby="ti-unmatched" hidden><div class="phone"><video data-autoplay muted loop playsinline preload="none" poster="media/ios/ios-unmatched.v2.webp" width="600" height="1304" aria-label="iPhone: Links that match no rule: switch Open here off, Send to, pick Firefox"><source src="media/ios/ios-unmatched.v2.mp4" type="video/mp4"></video></div></div>
@@ -244,8 +236,8 @@
       </div>
       <div>
         <h3>A small browser that routes, for iOS &amp; iPadOS 18+</h3>
-        <p style="color:var(--muted)">On iPhone rWebRouter is a real browser too: pages open right in the app, and
-          rules send chosen sites to Chrome, Firefox, Edge, Brave, DuckDuckGo, Opera or any app you add. Coming soon.</p>
+        <p>On iPhone rWebRouter is a real browser too: pages open right in the app, and
+          rules send chosen sites to Chrome, Firefox, Edge, Brave, DuckDuckGo, Opera or any app you add.</p>
         <ol>
           <li><b>Settings → Rules → +</b>: what to match, where to open it, and a live test.</li>
           <li><b>Links that match no rule</b>: open here, or send them to another browser.</li>
@@ -254,17 +246,18 @@
         </ol>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
-<section id="howto" class="alt">
+<section id="howto">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">How to</p>
+    <div class="center">
+      <div class="eyebrow">How to</div>
       <h2>Set it up in five minutes.</h2>
-      <p>The common setups, step by step. Every screen on this page shows demo data only.</p>
+      <p class="sub">The common setups, step by step. Every screen on this page shows demo data only.</p>
     </div>
-    <div class="howto">
+    <div class="grid3">
       <div class="card">
         <h3>Send work links to a Chrome profile</h3>
         <ol>
@@ -287,7 +280,7 @@
         <ol>
           <li><b>Mac</b>: Settings → General → Links on this Mac open with → rWebRouter.</li>
           <li><b>Linux</b>: Settings → General → <b>Make default</b>, or <code>rwebrouter make-default</code>.</li>
-          <li><b>iPhone</b> (when available): Settings → Apps → Default Browser App → rWebRouter.</li>
+          <li><b>iPhone</b>: once Apple grants the default-browser entitlement, Settings → Apps → Default Browser App → rWebRouter.</li>
         </ol>
       </div>
       <div class="card">
@@ -316,20 +309,77 @@
   </div>
 </section>
 
+<section id="compare">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Compare</div>
+      <h2>The same rules, built for each platform.</h2>
+    </div>
+    <div class="table-scroll" style="margin-top:44px">
+      <table class="list compare">
+        <thead><tr><th></th><th>iPhone</th><th>Mac</th><th>Linux</th></tr></thead>
+        <tbody>
+          <tr><td>Ordered rules, Applies to / Does not apply to</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Host, domain, wildcard, contains, regex entries</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Chrome / Edge / Brave / Firefox profiles</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Finds installed browsers</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓<small>deb, snap, flatpak</small></td></tr>
+          <tr><td>Built-in browser for links that match no rule</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td></tr>
+          <tr><td>Pick the browser per link</td><td class="yes">✓<small>Open in</small></td><td class="yes">✓<small>⌥ + click</small></td><td class="no">–</td></tr>
+          <tr><td>Command line</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+          <tr><td>Import / export the same JSON</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Default browser</td><td class="no">pending Apple<small>entitlement requested</small></td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Install</div>
+      <h2>Mac, iPhone &amp; iPad, Linux.</h2>
+      <p class="sub">Free on every platform. Each download is the versioned file of the latest release; check it against that release's <code>SHA256SUMS</code>.</p>
+    </div>
+    <div class="grid3">
+      <div class="card" id="install-mac">
+        <h3>Mac</h3>
+        <p><a href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rWebRouter-1.0.1-mac.dmg">Download the DMG</a>, open it, drag <b>rWebRouter</b> onto <b>Applications</b> and start it; it lives in the menu bar. Signed with Developer ID and notarized by Apple. The same app as a <a href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rWebRouter-1.0.1-mac.zip">zip</a>.</p>
+        <p>Then <b>Settings → General → Links on this Mac open with</b>: rWebRouter.</p>
+        <p class="fine">macOS 15 or newer, Apple silicon or Intel</p>
+      </div>
+      <div class="card" id="install-iphone">
+        <h3>iPhone &amp; iPad</h3>
+        <p><a href="https://apps.apple.com/app/rwebrouter/id6822012788">Get it on the App Store</a>, free. Then <b>Settings → Rules → +</b>, and share links to rWebRouter from any app.</p>
+        <p class="fine">iOS and iPadOS 18 or newer</p>
+      </div>
+      <div class="card" id="install-linux">
+        <h3>Linux</h3>
+        <p><a href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rwebrouter_1.0.1_amd64.deb">.deb</a> for Ubuntu and Debian:</p>
+        <div class="term snippet"><pre><span class="p">$ </span><span class="c">sudo apt install ./rwebrouter_1.0.1_amd64.deb</span>
+<span class="p">$ </span><span class="c">rwebrouter make-default</span></pre></div>
+        <p style="margin-top:12px"><a href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rWebRouter-1.0.1-x86_64.AppImage">AppImage</a> for Fedora, Arch, openSUSE and other x86_64 distributions: <code>chmod +x</code>, then run it. The settings window uses the system's GTK 4 and libadwaita for Python.</p>
+        <p class="fine">Ubuntu 24.04 or Debian 13 or newer (glibc 2.39+), x86_64</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="keyboard">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Keyboard</p>
+    <div class="center">
+      <div class="eyebrow">Keyboard</div>
       <h2>Fast from the keyboard.</h2>
-      <p>Shortcuts on the Mac, and a command line on Linux that does everything the settings app does.</p>
+      <p class="sub">Shortcuts on the Mac, and a command line on Linux that does everything the settings app does.</p>
     </div>
+    <div style="margin-top:44px">
     <div class="tabs" id="key-tabs" role="tablist" aria-label="Keyboard">
       <button role="tab" id="key-mac" aria-controls="k-mac" aria-selected="true">Mac</button>
       <button role="tab" id="key-linux" aria-controls="k-linux" aria-selected="false" tabindex="-1">Linux</button>
     </div>
     <div id="k-mac" role="tabpanel" aria-labelledby="key-mac" class="kb-layout">
       <div class="table-scroll">
-        <table class="keys">
+        <table class="list">
           <thead><tr><th>Keys</th><th>Does</th></tr></thead>
           <tbody>
             <tr><td><kbd><span class="mod">⌥</span>Option</kbd> + click a link</td><td>Choose the browser for this link instead of the rules</td></tr>
@@ -359,7 +409,7 @@
 Google Chrome – Work (Profile 1, me@work.example) [google-chrome.desktop]</span></pre>
       </div>
       <div class="table-scroll">
-        <table class="keys">
+        <table class="list">
           <thead><tr><th>Command</th><th>Does</th></tr></thead>
           <tbody>
             <tr><td><code>rwebrouter &lt;url&gt;</code></td><td>Route the link and open it</td></tr>
@@ -370,83 +420,24 @@ Google Chrome – Work (Profile 1, me@work.example) [google-chrome.desktop]</spa
             <tr><td><code>rwebrouter</code></td><td>Open rWebRouter Settings</td></tr>
           </tbody>
         </table>
-        <p style="color:var(--muted);font-size:14px">Every command takes <code>--json</code>.</p>
+        <p class="fine">Every command takes <code>--json</code>.</p>
       </div>
+    </div>
     </div>
   </div>
 </section>
 
-<section class="alt">
+<section id="faq">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Compare</p>
-      <h2>The same rules, built for each platform.</h2>
-    </div>
-    <div class="table-scroll">
-      <table class="compare">
-        <thead><tr><th></th><th>iPhone</th><th>Mac</th><th>Linux</th></tr></thead>
-        <tbody>
-          <tr><td>Ordered rules, Applies to / Does not apply to</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-          <tr><td>Host, domain, wildcard, contains, regex entries</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-          <tr><td>Chrome / Edge / Brave / Firefox profiles</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-          <tr><td>Finds installed browsers</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓<small>deb, snap, flatpak</small></td></tr>
-          <tr><td>Built-in browser for links that match no rule</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td></tr>
-          <tr><td>Pick the browser per link</td><td class="yes">✓<small>Open in</small></td><td class="yes">✓<small>⌥ + click</small></td><td class="no">–</td></tr>
-          <tr><td>Command line</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
-          <tr><td>Import / export the same JSON</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-          <tr><td>Default browser</td><td class="no">pending Apple<small>entitlement requested</small></td><td class="yes">✓</td><td class="yes">✓</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section id="download">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Download</p>
-      <h2>Free, no account.</h2>
-      <p>Mac and Linux downloads come from the project's <a href="https://github.com/radut/rwebrouter/releases">releases</a>. The iPhone app is coming soon.</p>
-    </div>
-    <div class="downloads">
-      <div class="card">
-        <h3>Mac · 1.0.1</h3>
-        <p class="note">macOS 15 or later, Apple silicon and Intel. Signed with Developer ID and notarized by Apple:
-          open the disk image, drag rWebRouter to Applications and start it.</p>
-        <a class="btn primary" href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rWebRouter-1.0.1-mac.dmg">Download for Mac (.dmg)</a>
-        <p class="note">The same app as a <a href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rWebRouter-1.0.1-mac.zip">zip</a>.</p>
-      </div>
-      <div class="card">
-        <h3>Linux · 1.0.1</h3>
-        <p class="note">Ubuntu 24.04, Debian 13 or newer, amd64. Needs GTK 4 and libadwaita for the settings app.</p>
-        <div class="term snippet"><pre><span class="p">$ </span><span class="c">sudo apt install ./rwebrouter_1.0.1_amd64.deb</span>
-<span class="p">$ </span><span class="c">rwebrouter make-default</span></pre></div>
-        <a class="btn primary" href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rwebrouter_1.0.1_amd64.deb">Download for Linux (.deb)</a>
-        <p class="note">Fedora, Arch, openSUSE and other x86_64 distributions: the AppImage, no install
-          (<code>chmod +x</code> and run it). The settings window uses the system's GTK 4 and libadwaita for Python.</p>
-        <a class="btn" href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rWebRouter-1.0.1-x86_64.AppImage">Download AppImage (x86_64)</a>
-      </div>
-      <div class="card">
-        <h3>iPhone</h3>
-        <p class="note">iOS &amp; iPadOS 18 or later.</p>
-        <button class="btn" type="button" disabled aria-disabled="true">Coming soon</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="faq" class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">FAQ</p>
-      <h2>Questions.</h2>
+    <div class="center">
+      <h2>Questions</h2>
     </div>
     <div class="faq">
       <details><summary>Can rWebRouter be the default browser on iPhone?</summary>
         <div><p>Only apps Apple grants the default-browser entitlement can be picked under Settings → Apps → Default
           Browser App. rWebRouter has requested it. Until then you can share links to it, or open them in it.</p></div></details>
-      <details><summary>When is the iPhone app available?</summary>
-        <div><p>Coming soon.</p></div></details>
+      <details><summary>Where do I get the iPhone and iPad app?</summary>
+        <div><p>On the <a href="https://apps.apple.com/app/rwebrouter/id6822012788">App Store</a>, free, for iOS and iPadOS 18 or newer.</p></div></details>
       <details><summary>Can rWebRouter ask which browser to use?</summary>
         <div><p>Yes. Set a rule's browser, or the one for links that match no rule, to <b>Ask every
           time</b>: a popup lists all browsers or only the ones you chose, under your own names. Press
@@ -476,33 +467,27 @@ Google Chrome – Work (Profile 1, me@work.example) [google-chrome.desktop]</spa
   </div>
 </section>
 
-<section class="closing">
+<section class="final" id="download">
   <div class="wrap">
-    <h2>Stop copying links between browsers.</h2>
-    <p style="color:var(--muted);font-size:18px;margin:0">Set your rules once; every link finds its browser.</p>
+    <img src="media/icon.png" alt="rWebRouter icon" width="96" height="96">
+    <h2>Get rWebRouter</h2>
+    <p class="sub" style="margin: 0 auto 30px">Free. macOS 15, iOS and iPadOS 18, Ubuntu 24.04 (or Debian 13; other x86_64 distributions with the AppImage) or newer.</p>
     <div class="cta">
-      <a class="btn primary" href="#download">Download</a>
-      <a class="btn" href="#how">See how it works</a>
+      <a class="btn primary" href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rWebRouter-1.0.1-mac.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.4Z"/></svg>Download for Mac</a>
+      <a class="btn" href="https://apps.apple.com/app/rwebrouter/id6822012788"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>iPhone &amp; iPad (App Store)</a>
+      <a class="btn" href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rwebrouter_1.0.1_amd64.deb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Linux .deb</a>
+      <a class="btn" href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rWebRouter-1.0.1-x86_64.AppImage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>AppImage</a>
     </div>
   </div>
 </section>
-</main>
 
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="brand" href="#"><img src="media/icon.png" alt="" width="28" height="28">rWebRouter</a>
-        <p>Every link opens in the right browser.</p>
-      </div>
-      <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#ask">Ask every time</a></li><li><a href="#howto">How to</a></li><li><a href="#keyboard">Keyboard</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4>Download</h4><ul><li><a href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rWebRouter-1.0.1-mac.dmg">Mac</a></li><li><a href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rwebrouter_1.0.1_amd64.deb">Linux (.deb)</a></li><li><a href="https://github.com/radut/rwebrouter/releases/download/v1.0.1/rWebRouter-1.0.1-x86_64.AppImage">Linux (AppImage)</a></li><li>iPhone: coming soon</li><li><a href="https://github.com/radut/rwebrouter/releases">All releases</a></li></ul></div>
-      <div><h4>About</h4><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="support.html">Support</a></li></ul></div>
-    </div>
-    <p class="fine">Screens show demo data only (example.com, *.work.example). This website tracks nothing: no analytics, no cookies (see <a href="privacy.html">Privacy</a>).</p>
-    <p class="fine">© 2026 Radu Toader. Chrome is a trademark of Google LLC. Firefox is a trademark of the Mozilla Foundation in the U.S. and other countries. Safari is a trademark of Apple Inc., registered in the U.S. and other countries. Microsoft Edge is a trademark of the Microsoft group of companies. Brave, Vivaldi, Opera, DuckDuckGo, Zen and Arc are trademarks of their respective owners. rWebRouter is an independent app and is not affiliated with, endorsed or sponsored by any of them.</p>
+    <span>rWebRouter · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a> · <a href="https://github.com/radut/rwebrouter#source-and-license">Source</a> · <a href="https://github.com/radut/rwebrouter/releases">Releases</a></span>
+    <span>No analytics, no cookies. Screens show demo data only.</span>
   </div>
+  <div class="wrap"><p class="fine">© 2026 Radu Toader. Chrome is a trademark of Google LLC. Firefox is a trademark of the Mozilla Foundation in the U.S. and other countries. Safari is a trademark of Apple Inc., registered in the U.S. and other countries. Microsoft Edge is a trademark of the Microsoft group of companies. Brave, Vivaldi, Opera, DuckDuckGo, Zen and Arc are trademarks of their respective owners. rWebRouter is an independent app and is not affiliated with, endorsed or sponsored by any of them.</p></div>
 </footer>
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=5" defer></script>
 </body>
 </html>

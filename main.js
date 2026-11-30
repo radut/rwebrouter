@@ -1,16 +1,6 @@
-// rWebRouter product page: theme toggle, tab groups, copy buttons, videos that play only while visible.
+// rWebRouter product page: tab groups, copy buttons, videos that play only while visible. Light or dark follows the
+// system (prefers-color-scheme), as on the other apps' pages.
 (() => {
-  const root = document.documentElement;
-  const toggle = document.querySelector(".theme");
-  const current = () => root.dataset.theme || "dark"; // dark unless the visitor picked light
-  const label = () => { if (toggle) toggle.textContent = current() === "dark" ? "☀" : "☾"; };
-  label();
-  toggle?.addEventListener("click", () => {
-    root.dataset.theme = current() === "dark" ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch { /* private mode */ }
-    label();
-  });
-
   // Every [role=tablist] is its own group (WAI-ARIA tabs; arrow keys move between tabs).
   document.querySelectorAll('[role="tablist"]').forEach((list) => {
     const tabs = [...list.querySelectorAll('[role="tab"]')];
@@ -48,7 +38,7 @@
   // Copy buttons on terminal snippets.
   document.querySelectorAll(".snippet").forEach((box) => {
     const btn = document.createElement("button");
-    btn.className = "copy"; btn.type = "button"; btn.textContent = "Copy";
+    btn.className = "copy-btn"; btn.type = "button"; btn.textContent = "Copy";
     btn.addEventListener("click", async () => {
       const text = [...box.querySelectorAll("pre .c")].map((c) => c.textContent).join("\n");
       try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
