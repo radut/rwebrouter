@@ -8,10 +8,10 @@
   and Linux. One config file for all of them; no account, no server.
 </p>
 <p align="center">
-  <a href="https://github.com/radut/rwebrouter/releases/download/v1.0.2/rWebRouter-1.0.2-mac.dmg"><b>Download for Mac</b></a> ·
+  <a href="https://github.com/radut/rwebrouter/releases/download/v1.0.3/rWebRouter-1.0.3-mac.dmg"><b>Download for Mac</b></a> ·
   <a href="https://apps.apple.com/app/rwebrouter/id6822012788"><b>iPhone &amp; iPad (App Store)</b></a> ·
-  <a href="https://github.com/radut/rwebrouter/releases/download/v1.0.2/rwebrouter_1.0.2_amd64.deb"><b>Linux .deb</b></a> ·
-  <a href="https://github.com/radut/rwebrouter/releases/download/v1.0.2/rWebRouter-1.0.2-x86_64.AppImage"><b>AppImage</b></a> ·
+  <a href="https://github.com/radut/rwebrouter/releases/download/v1.0.3/rwebrouter_1.0.3_amd64.deb"><b>Linux .deb</b></a> ·
+  <a href="https://github.com/radut/rwebrouter/releases/download/v1.0.3/rWebRouter-1.0.3-x86_64.AppImage"><b>AppImage</b></a> ·
   <a href="https://radut.github.io/rwebrouter/">Website</a> ·
   <a href="https://radut.github.io/rwebrouter/#keyboard">Keyboard</a> ·
   <a href="https://radut.github.io/rwebrouter/#install">Install</a> ·
@@ -46,13 +46,13 @@
 
 ## Install
 
-- **Mac**: open [the disk image](https://github.com/radut/rwebrouter/releases/download/v1.0.2/rWebRouter-1.0.2-mac.dmg),
+- **Mac**: open [the disk image](https://github.com/radut/rwebrouter/releases/download/v1.0.3/rWebRouter-1.0.3-mac.dmg),
   drag rWebRouter to Applications and start it. Signed with Developer ID and notarized by Apple. Then Settings →
   General → Links on this Mac open with → rWebRouter.
 - **iPhone & iPad**: install it from the [App Store](https://apps.apple.com/app/rwebrouter/id6822012788), then
   Settings → Rules → +. Share a link to rWebRouter from any app to route it.
-- **Linux (Debian, Ubuntu)**: `sudo apt install ./rwebrouter_1.0.2_amd64.deb`, then `rwebrouter make-default`.
-- **Linux (other x86_64)**: `chmod +x rWebRouter-1.0.2-x86_64.AppImage` and run it; it adds itself to the app menu.
+- **Linux (Debian, Ubuntu)**: `sudo apt install ./rwebrouter_1.0.3_amd64.deb`, then `rwebrouter make-default`.
+- **Linux (other x86_64)**: `chmod +x rWebRouter-1.0.3-x86_64.AppImage` and run it; it adds itself to the app menu.
   The settings window uses the system's Python 3 with GTK 4 and libadwaita.
 
 Every release lists SHA-256 checksums: `sha256sum --ignore-missing -c SHA256SUMS`. All files:
